@@ -43,6 +43,13 @@ The more interesting identity work has come from supporting internally built app
 - License assignment as part of new-hire provisioning workflows
 - Office application deployment for users needing capability their current license or install didn't cover
 - Coordinating application access for role changes, where the license and the group membership and the application-side account all have to line up
+- **A OneDrive that shrank from 1 TB to 2 GB overnight.** A trainer's meeting recordings stopped uploading, and her OneDrive showed nearly 50 GB used against a 2 GB limit. 2 GB is exactly the frontline license allowance, which pointed at licensing before anything else. The tenant audit log showed her removed from two dynamic groups in the same second at 3 AM, which is rule processing, not a person: a dynamic membership change had moved her from the standard license group into the frontline one. The fix took four layers, each hiding the next:
+  - **Licensing:** added her to the manual exception group used for staff who need the full license
+  - **Conflicting service plans:** the full license still would not apply, because the frontline and standard licenses each include a Windows plan that cannot be assigned together, and a dynamic rule cannot be overridden by hand. The frontline rule had to be changed to exclude her (escalated to the rule owner rather than edited unilaterally, since it governs a few hundred users)
+  - **Storage quota:** with the right license active, OneDrive still enforced 2 GB, because the per-site storage limit set during the frontline period does not reliably resync. Raised it to the 1 TB allowance in the admin center
+  - **Client cache:** the admin view now showed 1 TB while her browser still showed "storage full". Clearing the browser cache resolved it
+
+  Throughout, deleted files and failed recordings were protected: she was asked not to empty the recycle bin, and to download the failed recordings before their retention window closed. The broader takeaway is a sequence for any "my storage changed" report: license first, then group assignment errors, then the per-site quota, then the client, and to suspect a dynamic rule change whenever an audit entry lands at an hour nobody was working
 
 ---
 
