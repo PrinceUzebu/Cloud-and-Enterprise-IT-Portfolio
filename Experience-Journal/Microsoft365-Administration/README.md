@@ -50,12 +50,3 @@ The more interesting identity work has come from supporting internally built app
   - **Client cache:** the admin view now showed 1 TB while her browser still showed "storage full". Clearing the browser cache resolved it
 
   Throughout, deleted files and failed recordings were protected: she was asked not to empty the recycle bin, and to download the failed recordings before their retention window closed. The broader takeaway is a sequence for any "my storage changed" report: license first, then group assignment errors, then the per-site quota, then the client, and to suspect a dynamic rule change whenever an audit entry lands at an hour nobody was working
-
----
-
-## Roadmap
-
-- [ ] Exchange Online PowerShell: bulk reporting and permission audit scripts
-- [ ] Conditional Access policy design lab
-- [ ] App registration and enterprise application governance reference
-- [ ] Microsoft Purview and retention policy fundamentals (relevant to HIPAA retention requirements)

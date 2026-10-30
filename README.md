@@ -30,10 +30,9 @@ This isn't a repo of tutorial labs. It's real production problems, sanitized for
 
 | Folder | What's Inside |
 |---|---|
-| [`Experience-Journal/Cloud-Projects/`](./Experience-Journal/Cloud-Projects) | Azure and infrastructure project write-ups: Static Web App root cause analysis, AppLocker isolation, dynamic access design |
-| [`Experience-Journal/Microsoft365-Administration/`](./Experience-Journal/Microsoft365-Administration) | M365 tenant administration, Exchange Online, Entra ID, app registrations and consent |
+| [`Experience-Journal/Cloud-Projects/`](./Experience-Journal/Cloud-Projects) | Azure and infrastructure project write-ups: two Azure Static Web App root cause analyses (Functions and Cosmos DB), AppLocker isolation, dynamic access design |
+| [`Experience-Journal/Microsoft365-Administration/`](./Experience-Journal/Microsoft365-Administration) | M365 tenant administration, Exchange Online, Entra ID, group-based licensing, B2B guest identity, app registrations and consent |
 | [`Experience-Journal/Endpoint-Diagnostics/`](./Experience-Journal/Endpoint-Diagnostics) | Root-cause investigations on real endpoints, evidence and all, including the inconclusive ones |
-| [`Experience-Journal/Security-Incident-Response/`](./Experience-Journal/Security-Incident-Response) | Security-relevant escalations and the judgment behind them |
 | [`Enterprise-Applications/`](./Enterprise-Applications) | Enterprise SaaS administration and platform ownership, including Monday.com administration |
 | [`Service-Desk-Experience/`](./Service-Desk-Experience) | Aggregated skill and volume summary across production support work |
 | [`Certifications/`](./Certifications) | AZ-104, AI-900, both Monday.com certifications, PSM I, and Epic Credentialed Trainer, with context behind each |
@@ -48,7 +47,7 @@ Grouped by what's actually behind each one, because a flat list makes a certific
 
 **Production experience, documented in this portfolio**
 
-`Microsoft Entra ID` · `Microsoft 365 Administration` · `Identity & Access Management` · `App Registrations & Admin Consent` · `Exchange Online` · `Azure Static Web Apps` · `Application Control (AppLocker)` · `Incident Management` · `Root Cause Analysis` · `Endpoint Diagnostics` · `Enterprise SaaS Administration` · `Monday.com Administration` · `Workflow & Permissions Configuration` · `Technical Documentation`
+`Microsoft Entra ID` · `Microsoft 365 Administration` · `Identity & Access Management` · `App Registrations & Admin Consent` · `Group-Based Licensing` · `Entra B2B Collaboration` · `Exchange Online` · `Azure Static Web Apps` · `Azure Functions` · `Azure Cosmos DB` · `CI/CD (GitHub Actions)` · `Application Control (AppLocker)` · `Incident Management` · `Root Cause Analysis` · `Endpoint Diagnostics` · `Enterprise SaaS Administration` · `Monday.com Administration` · `Workflow & Permissions Configuration` · `Technical Documentation`
 
 **Certified, AZ-104**
 
@@ -74,6 +73,7 @@ In progress rather than finished, so it lives here instead of as its own section
 - **Azure labs.** VNet peering and NSG rule design, hybrid identity, Conditional Access simulation with a break-glass account, and cost management alerting. The gap between AZ-104 and a deployed environment is the gap I'm closing.
 - **PowerShell automation.** Exchange Online permission auditing and Entra ID group membership export for access reviews.
 - **Entra ID PIM.** Just-in-time role activation with an approval workflow.
+- **Security operations labs.** Defender alert triage and an Entra ID sign-in log investigation, walked end to end.
 
 No certifications are in progress right now. **AZ-305**, **AZ-400**, and **SC-300** are the planned targets, in roughly that order.
 
