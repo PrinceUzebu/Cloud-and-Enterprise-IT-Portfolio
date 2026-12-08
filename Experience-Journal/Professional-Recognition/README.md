@@ -67,7 +67,7 @@ The Monday after a holiday weekend, a large group of patient-facing specialists 
 >
 > **Contact center specialist** · Dec 2026
 
-What I'd do differently: when the same failure hits many people at once, it's an incident, not a stack of separate tickets. Next time I'd open one parent incident early and look for the shared cause while working the list, so the fix for the last person informs the first.
+What I'd do differently: when the same failure hits many people at once, it's an incident, not a stack of separate tickets. Next time I'd open one parent incident early and look for the shared cause while working the list, so what fixes the first person speeds up everyone after them.
 
 ---
 
