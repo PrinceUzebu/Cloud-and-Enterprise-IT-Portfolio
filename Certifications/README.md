@@ -28,9 +28,4 @@ Together they mean I can work inside a sprint-based engineering team and transla
 
 ## Planned
 
-None currently in progress. These are the targets, in roughly this order, and they'll be listed as in progress only once they actually are:
-
-- [ ] **AZ-305**, Azure Solutions Architect Expert
-- [ ] **AZ-400**, DevOps Engineer Expert. Designing and implementing Microsoft DevOps solutions, which pairs directly with the Infrastructure-as-Code track
-- [ ] **SC-300**, Identity and Access Administrator
-- [ ] **Terraform Associate** (HashiCorp)
+None currently in progress. Targets, in rough order: **AZ-305**, **AZ-400**, **SC-300**, and optionally **MD-102**. Terraform Associate is deferred in favor of Azure-native infrastructure as code (Bicep). The reasoning behind each is in the [Roadmap](../ROADMAP.md#certifications).

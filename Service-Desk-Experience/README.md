@@ -1,35 +1,19 @@
-# Service Desk Experience: Skills & Volume Summary
+# Service Desk Experience: Skills Summary
 
-Rather than list individual tickets, this section aggregates real production support experience into skill domains, reflecting the breadth and volume of hands-on IT work performed in a HIPAA-regulated healthcare environment, first as a Service Desk Technician and now as an IT Support Specialist.
+Rather than list individual tickets, this section groups real production support work into skill areas. The work was done in a HIPAA-regulated healthcare environment, first as a Service Desk Technician and now as an IT Support Specialist.
 
-> **Data handling note:** Every example below is generalized. No requester names, email addresses, phone numbers, ticket IDs, partner organization names, system identifiers, or free-text ticket content appear in this repository. Raw exports are kept outside this repository entirely. Themes and volume only, never rows.
+> **Data handling note:** Every example below is generalized. No requester names, email addresses, phone numbers, ticket IDs, partner organization names, system identifiers, or free-text ticket content appear in this repository. Internal performance figures are deliberately left out as well. Raw exports are kept outside this repository entirely. Themes only, never rows.
 
 ---
 
-## Volume Snapshot
+## Workload Snapshot
 
-**August 2026, individual performance:**
-
-- **56 tickets handled, 54 resolved**
-- **96% individual resolution rate**, the highest on the team for the month
-- **Roughly 23% of total team ticket volume**
-- Of the two tickets still open at month end, one was waiting on a customer response and one was scheduled work. Nothing was stalled
-
-These are my individual figures, not team totals. I handled close to a quarter of what the Service Desk processed that month and closed nearly all of it myself.
-
-**What my manager noted that month**
-
-Summarized rather than quoted, in line with the data-handling standard for internal documents.
-
-The month leaned heavily toward infrastructure work, including support for an internal application platform, and involved working directly with the Operations team and with my manager on the more involved items rather than handling only front-line volume.
-
-The part I care about more than the percentage: I've become the person the desk brings work to when something needs to be **understood** rather than just cleared. That distinction is the whole reason this portfolio exists, and it's the difference between closing tickets and doing engineering.
-
-**Ongoing:**
-
-- Mix of standard break/fix work and formal Service Requests, handled through distinct workflows
+- An individual queue of incidents and formal Service Requests, handled through separate workflows, owned from first response through resolution or escalation with findings
 - Priority range from Low through High, with escalation paths for issues blocking clinical or client-facing staff
-- Consistent same-day or next-day resolution on the majority of standard requests
+- **Most frequent work, in order:** virtual desktop and partner healthcare application access, then identity and access management, then endpoint and device deployment, followed by enterprise platform administration, internal application support, Microsoft 365 collaboration, developer tooling setup, and new-hire onboarding
+- Regular work alongside the Operations team and my manager on the more involved issues, not only front-line volume
+
+The part I care about most: I've become the person the desk brings work to when something needs to be **understood** rather than just cleared. That distinction is the reason this portfolio exists, and it's the difference between closing tickets and doing engineering.
 
 ---
 
@@ -77,7 +61,7 @@ The part I care about more than the percentage: I've become the person the desk 
 
 This volume of front-line troubleshooting built the diagnostic instinct that shows up directly in the project work elsewhere in this repo.
 
-The clearest example: in the [AppLocker Isolation project](../Experience-Journal/Cloud-Projects/AppLocker-Isolation.md), a Tanium computer group preview returned **0 of 0 members**. The obvious read is a broken configuration, and the obvious response is to tear it down and rebuild. Instead I recognized the shape of a normal sensor and heartbeat evaluation lag, waited for a refresh cycle, and it resolved to 1 of 1. That's not Tanium knowledge, since I didn't have any yet. It's the root-cause-first habit built from a few thousand tickets where the first symptom was rarely the actual problem.
+The clearest example: in the [AppLocker Isolation project](../Experience-Journal/Cloud-Projects/AppLocker-Isolation.md), an endpoint computer group preview returned **0 of 0 members**. The obvious read is a broken configuration, and the obvious response is to tear it down and rebuild. Instead I recognized the shape of a normal agent check-in lag, waited for a refresh cycle, and it resolved to 1 of 1. That wasn't platform knowledge, since I didn't have any yet. It's the root-cause-first habit built from a steady queue of tickets where the first symptom was rarely the actual problem.
 
 Service desk work also taught me the cost of over-restricting access, which is exactly the tension in the [Dynamic Travel Access](../Experience-Journal/Cloud-Projects/Dynamic-Travel-Access-Provisioning.md) design: every unnecessary approval gate becomes a ticket, a delay, and a blocked clinician. Security controls that ignore that cost get worked around.
 

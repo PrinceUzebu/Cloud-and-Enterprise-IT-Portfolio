@@ -50,6 +50,9 @@ Generalized. No board names, business processes, or requesters.
 | **Workspace placement decisions** | Deciding where a board should live when the requester genuinely didn't mind, which is a governance question rather than a preference one |
 | **Access provisioning and onboarding** | Adding users to the platform with appropriate scope as part of broader onboarding, coordinated with the identity and licensing side |
 | **Platform troubleshooting** | Diagnosing whether a reported problem is a defect, a permission gap, a configuration issue, or a feature the user hasn't been shown |
+| **Intake form branching that skipped the wrong pages** | A request form with conditional logic kept showing pages it should have skipped. Instead of rebuilding the form, I found the platform rule behind it: a page is skipped only when *every* question on it is hidden, so one unconditioned question kept the whole page visible. Restructured the questions, and the requester and her manager confirmed it worked |
+| **Permanent request IDs on boards that couldn't use auto-numbering** | The team wanted every intake request to carry a reference number. The native auto-number column isn't available on multi-level boards and renumbers when items are reordered, so it was the wrong tool anyway. I built a formula workaround first, then found and switched to the system item ID with a custom prefix, which is fixed for the life of the item. Since prefixes must be unique account-wide, each board got its own. Built and handed to the requester for review |
+| **Personal workspace provisioning** | Followed the existing convention for admin-created personal workspaces, with the user as workspace owner, instead of inventing a new pattern, then verified from the user's side before closing |
 
 ---
 
@@ -90,6 +93,6 @@ Worth noting the order: I was already the internal administrator before sitting 
 ## Roadmap
 
 - [ ] Document a permission model design end to end, sanitized
-- [ ] Document an automation or workflow build from requirement through delivery
+- [ ] Document an automation or workflow build from requirement through delivery (the intake form and request ID work above is the first candidate, once the lifecycle automation for completed requests is decided)
 - [ ] Build out a platform governance reference: naming conventions, workspace structure standards, and an access review cadence
 - [ ] Apply the governance material from the Admin certification to a formal access review cadence for the platform

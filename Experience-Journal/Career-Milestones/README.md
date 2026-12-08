@@ -20,15 +20,24 @@ A timeline of the move into IT and the progression toward Infrastructure and Clo
 | Jul 2026 | Designed and implemented the **Offshore Engineer AppLocker Isolation** project, the first end-to-end production security engineering work I owned. See the [write-up](../Cloud-Projects/AppLocker-Isolation.md) |
 | Jul 2026 | Began **Dynamic Travel Access Provisioning** design work (Entra ID plus endpoint policy integration). [In progress](../Cloud-Projects/Dynamic-Travel-Access-Provisioning.md) |
 | Jul 2026 | Became Hummingbird's internal **Monday.com IT Administrator** and administrator of the in-house AI platform. First platforms I own outright rather than support as one of several technicians. See [Monday.com Platform Administration](../../Enterprise-Applications/Monday-Platform-Administration.md) |
-| Aug 2026 | Mid-year performance review: overall rating of **Elevating**, meaning regularly exceeding role expectations and strengthening the people and processes around me |
+| Aug 2026 | **Mid-year performance review.** Themes: rapid development, growing independence, and composure under load. See [Professional Recognition](../Professional-Recognition/) |
 | Aug 2026 | Ran a full **endpoint diagnostic investigation** into recurring VDI session degradation. Ended in a supported hypothesis rather than a fix, and the write-up says so. See the [investigation](../Endpoint-Diagnostics/VDI-Session-Degradation.md) |
 | 2026 | Title change from Service Desk Technician to **IT Support Specialist** |
 | Sep 2026 | Root-caused a total save failure on an internally built **Azure Static Web App** that had been reported as an expired Entra ID client secret. Found an application defect instead, restored service, and fixed the bug. See the [write-up](../Cloud-Projects/Static-Web-App-Save-Failure.md) |
 | Sep 2026 | **Peer recognition** from a departing high performer, specifically encouraging deeper infrastructure work and noting growing visibility across the organization |
 | Sep 2026 | Began the **Monday.com Admin** and **Work Management Core** certification tracks |
 | Oct 2026 | Earned **Monday.com Admin Certified** and **Monday.com Work Management Core Certified**, formalizing platform administration work already underway |
-| Ongoing | Being developed by my manager and the Head of IT Operations toward an **Infrastructure Engineer** trajectory, with leadership discussing accelerating that progression based on performance |
-| Next | First **Infrastructure-as-Code (Terraform)** project with mentor guidance |
+| Oct 2026 | Worked a OneDrive storage loss through **four stacked layers** (dynamic group licensing, a service plan conflict, storage quota lag, client cache), and a B2B guest broken by a partner's identity provider change. See [Microsoft 365 Administration](../Microsoft365-Administration/) |
+| Oct 2026 | Second **Azure Static Web App** root cause: a client sending payloads Cosmos DB rejects. Fixed through a preview deployment and pull request |
+| Nov 2026 | Began **engineering mentorship** with a senior infrastructure and cloud engineer: Azure Resource Manager, terminal-first workflows, Git, storage accounts. See [Cloud Engineering](../../Cloud-Engineering/) |
+| Nov 2026 | Provisioned a **developer workstation** and caught a missing dependency in the standard deployment bundle before it reached the user. See [Endpoint Engineering](../../Endpoint-Engineering/) |
+| Nov 2026 | Volunteered to own the **Intune & Autopilot** onboarding reliability investigation and become the team's developing Intune resource. Supported by my manager and IT leadership. Ongoing |
+| Nov 2026 | Offered to host IT shadowing for a Patient Access colleague, the same path I took. Proposed, pending approval |
+| Dec 2026 | **Unsolicited recognition** from contact center leadership and staff after a post-holiday morning when a large group of specialists couldn't sign in to take calls. See [Professional Recognition](../Professional-Recognition/) |
+| Dec 2026 | Mentorship moved to **weekly shadowing sessions** with a senior cloud engineer. See [Cloud Engineering](../../Cloud-Engineering/) |
+| Dec 2026 | Started building a **home lab** for hands-on infrastructure practice. Pending, nothing configured yet. See [Home Lab](../../Home-Lab/) |
+| Ongoing | Being developed by my manager and the Head of IT Operations toward an **Infrastructure Engineer** trajectory |
+| Next | **Azure-native infrastructure as code (Bicep)** and Azure DevOps pipelines with mentor guidance. Terraform deferred. See the [Roadmap](../../ROADMAP.md) |
 
 ---
 

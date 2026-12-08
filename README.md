@@ -1,91 +1,93 @@
-# Prince Uzebu | IT Support Specialist → Cloud & Infrastructure Engineering
+# Prince Uzebu | IT Support Specialist → Infrastructure & Cloud Engineering
 
-**From Service Desk to Cloud Infrastructure. Documenting the real journey, one production problem at a time.**
+**Real production problems from a HIPAA-regulated healthcare environment, sanitized and written up the way I'd walk an engineering manager through them.**
 
-![Azure](https://img.shields.io/badge/Microsoft-AZ--104-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![AI-900](https://img.shields.io/badge/Microsoft-AI--900-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Monday.com Admin Certified](https://img.shields.io/badge/Monday.com-Admin%20Certified-FF3D57?style=for-the-badge&logo=mondaydotcom&logoColor=white)
-![Monday.com Work Management Core Certified](https://img.shields.io/badge/Monday.com-Work%20Management%20Core%20Certified-FF3D57?style=for-the-badge&logo=mondaydotcom&logoColor=white)
-![PSM I](https://img.shields.io/badge/Scrum.org-PSM%20I-0078D4?style=for-the-badge&logo=scrumalliance&logoColor=white)
-![Epic](https://img.shields.io/badge/Epic-Credentialed%20Trainer-0078D4?style=for-the-badge)
-![AI Skills Fest 2026](https://img.shields.io/badge/Microsoft-AI%20Skills%20Fest%202026-5C2D91?style=for-the-badge&logo=microsoft&logoColor=white)
+**Certified:** Azure Administrator Associate (AZ-104) · Azure AI Fundamentals (AI-900) · Monday.com Admin · Monday.com Work Management Core · Professional Scrum Master I · Epic Credentialed Trainer → [details](./Certifications/)
 
 ---
 
-## About
+## At a Glance
 
-I'm a Microsoft Certified Azure Administrator (AZ-104) working as an **IT Support Specialist** at Hummingbird Healthcare, a HIPAA-regulated healthcare organization. Day to day that means Microsoft Entra ID and Microsoft 365, identity and access, endpoint and enterprise application support, and owning incidents from first troubleshooting through resolution or escalation.
-
-Alongside that role I'm Hummingbird's internal **Monday.com Administrator** and platform point of contact, responsible for the organization's enterprise environment: boards, workflows, automations, permissions, user support, and translating what business teams need into something the platform can actually do. Both Monday.com certifications are complete as of October 2026.
-
-My direction is **Cloud and Infrastructure Engineering**, and I'm building toward it deliberately: Azure, infrastructure as code, automation, and deeper identity work.
-
-This isn't a repo of tutorial labs. It's real production problems, sanitized for confidentiality, written up the way I'd walk a hiring manager through them. Where something is certification knowledge rather than production experience, it says so.
-
-**Where I'm headed:** Service Desk Technician → IT Support Specialist → Cloud/Infrastructure Engineer
-
----
-
-## Table of Contents
-
-| Folder | What's Inside |
+| | |
 |---|---|
-| [`Experience-Journal/Cloud-Projects/`](./Experience-Journal/Cloud-Projects) | Azure and infrastructure project write-ups: two Azure Static Web App root cause analyses (Functions and Cosmos DB), AppLocker isolation, dynamic access design |
-| [`Experience-Journal/Microsoft365-Administration/`](./Experience-Journal/Microsoft365-Administration) | M365 tenant administration, Exchange Online, Entra ID, group-based licensing, B2B guest identity, app registrations and consent |
-| [`Experience-Journal/Endpoint-Diagnostics/`](./Experience-Journal/Endpoint-Diagnostics) | Root-cause investigations on real endpoints, evidence and all, including the inconclusive ones |
-| [`Enterprise-Applications/`](./Enterprise-Applications) | Enterprise SaaS administration and platform ownership, including Monday.com administration |
-| [`Service-Desk-Experience/`](./Service-Desk-Experience) | Aggregated skill and volume summary across production support work |
-| [`Certifications/`](./Certifications) | AZ-104, AI-900, both Monday.com certifications, PSM I, and Epic Credentialed Trainer, with context behind each |
-| [`Experience-Journal/Professional-Recognition/`](./Experience-Journal/Professional-Recognition) | Performance review outcomes and peer recognition |
-| [`Experience-Journal/Career-Milestones/`](./Experience-Journal/Career-Milestones) | Timeline of certifications, role changes, and key turning points |
+| **Role** | IT Support Specialist at Hummingbird Healthcare: Entra ID, Microsoft 365, identity and access, endpoints, virtual desktops, enterprise applications |
+| **Owned platform** | Internal Monday.com administrator and platform point of contact |
+| **Growing scope** | Developing Intune and Windows Autopilot responsibilities: onboarding reliability investigation |
+| **Personal build** | [Home lab](./Home-Lab/): virtualization, networking, PROD and LAB separation. ⏳ Pending, build starting |
+| **Direction** | Infrastructure and Cloud Engineering: ARM → Bicep → PowerShell → Git → Azure DevOps → CI/CD, with weekly shadowing sessions alongside a senior cloud engineer |
 
 ---
 
-## Core Skills
+## Featured Work
 
-Grouped by what's actually behind each one, because a flat list makes a certification and a production incident look identical.
+| Case | What it shows | Status |
+|---|---|---|
+| [A reported Azure AD failure that was an application defect](./Experience-Journal/Cloud-Projects/Static-Web-App-Save-Failure.md) | Two root cause analyses on Azure Static Web Apps (Functions, Cosmos DB). Overturned a confident wrong diagnosis, and shipped the fix through a preview deployment and pull request | ✅ Resolved |
+| [A OneDrive that shrank from 1 TB to 2 GB overnight](./Experience-Journal/Microsoft365-Administration/README.md#licensing--provisioning) | Four stacked causes: a dynamic group rule, a service plan conflict, storage quota lag, and client cache, each hiding the next | ✅ Resolved |
+| [Guest identity broken by a partner's identity provider change](./Experience-Journal/Microsoft365-Administration/README.md#teams--collaboration) | Entra B2B redemption, and why clean sign-in logs can be misleading | ✅ Resolved |
+| [Offshore engineer isolation & AppLocker hardening](./Experience-Journal/Cloud-Projects/AppLocker-Isolation.md) | Least-privilege application control for a contractor VM, with clone-before-edit change control | ✅ Complete, pending security sign-off |
+| [VDI session degradation investigation](./Experience-Journal/Endpoint-Diagnostics/VDI-Session-Degradation.md) | Evidence-driven endpoint diagnostics, including an honest "supported hypothesis, not a fix" outcome | ✅ Documented |
+| [Intune & Autopilot onboarding reliability](./Endpoint-Engineering/) | Comparing failed and successful provisioning to find why some devices fail | 🔄 Ongoing |
 
-**Production experience, documented in this portfolio**
+---
 
-`Microsoft Entra ID` · `Microsoft 365 Administration` · `Identity & Access Management` · `App Registrations & Admin Consent` · `Group-Based Licensing` · `Entra B2B Collaboration` · `Exchange Online` · `Azure Static Web Apps` · `Azure Functions` · `Azure Cosmos DB` · `CI/CD (GitHub Actions)` · `Application Control (AppLocker)` · `Incident Management` · `Root Cause Analysis` · `Endpoint Diagnostics` · `Enterprise SaaS Administration` · `Monday.com Administration` · `Workflow & Permissions Configuration` · `Technical Documentation`
+## Skills, by Evidence
 
-**Certified, AZ-104**
+A certification and a production incident shouldn't look identical in a list, so these are grouped by what's behind them.
 
-Exam-backed across the Azure administration domains and applied where the role allows. No dedicated lab write-ups in this repo yet, so these are listed separately rather than mixed in above.
+**Production experience, documented here**
+`Microsoft Entra ID` · `Microsoft 365 Administration` · `Identity & Access Management` · `Entra B2B Collaboration` · `Group-Based Licensing` · `Exchange Online` · `App Registrations & Admin Consent` · `Azure Static Web Apps` · `Azure Functions` · `Azure Cosmos DB` · `GitHub Actions` · `Application Control (AppLocker)` · `Endpoint Software Deployment` · `Virtual Desktop Support` · `Root Cause Analysis` · `Monday.com Administration` · `Technical Documentation`
 
-`Azure Administration` · `Azure Networking` · `Azure Storage` · `Azure Compute` · `Azure RBAC & Governance` · `Azure Monitor`
+**Active professional development**
+`Microsoft Intune` · `Windows Autopilot` · `Git` · `Azure DevOps`
 
-**Actively building**
+**Certified (AZ-104), not yet documented with a lab here**
+`Azure Networking` · `Azure Storage` · `Azure Compute` · `Azure RBAC & Governance` · `Azure Monitor`
 
-`Infrastructure as Code / Terraform` · `PowerShell Automation` · `Conditional Access` · `Entra ID Privileged Identity Management`
+**Planned learning**
+`Bicep` · `PowerShell Automation` · `Microsoft Graph` · `CI/CD Pipelines` · `Conditional Access` · `Entra ID PIM`
 
 **Background**
-
-`Epic (Credentialed Trainer)` · `EHR Support & Clinical Enablement` · `Agile / Scrum (PSM I)` · `Git & GitHub`
+`Epic (Credentialed Trainer)` · `Healthcare Operations` · `Agile / Scrum (PSM I)`
 
 ---
 
-## What I'm Building Next
+## How I Got Here
 
-In progress rather than finished, so it lives here instead of as its own section. Each item moves into the repo properly once there's something real to show.
+Patient Access → Epic analyst contract → Junior Scrum Master → **Service Desk (Apr 2026)** → **IT Support Specialist** → Infrastructure / Cloud Engineer *(the goal, not yet the title)*
 
-- **Terraform and Infrastructure as Code.** Mentor-led project migrating enterprise infrastructure from manual configuration toward IaC. Genuinely new territory, and I'll document the learning curve honestly rather than retroactively.
-- **Azure labs.** VNet peering and NSG rule design, hybrid identity, Conditional Access simulation with a break-glass account, and cost management alerting. The gap between AZ-104 and a deployed environment is the gap I'm closing.
-- **PowerShell automation.** Exchange Online permission auditing and Entra ID group membership export for access reviews.
-- **Entra ID PIM.** Just-in-time role activation with an approval workflow.
-- **Security operations labs.** Defender alert triage and an Entra ID sign-in log investigation, walked end to end.
+I came into IT through an internal rotation, not the front door, and every project in this repo has happened since April 2026. A background in Division I football and a Vanderbilt master's degree taught me the part that transfers: steady, coached, daily improvement. The full timeline is in [Career Milestones](./Experience-Journal/Career-Milestones/).
 
-No certifications are in progress right now. **AZ-305**, **AZ-400**, and **SC-300** are the planned targets, in roughly that order.
+---
+
+## Repository Map
+
+| Section | What's inside |
+|---|---|
+| [Experience-Journal/Cloud-Projects](./Experience-Journal/Cloud-Projects/) | Azure and security engineering write-ups |
+| [Experience-Journal/Microsoft365-Administration](./Experience-Journal/Microsoft365-Administration/) | Entra ID, Exchange Online, licensing, B2B guest identity |
+| [Experience-Journal/Endpoint-Diagnostics](./Experience-Journal/Endpoint-Diagnostics/) | Root cause investigations on real endpoints |
+| [Endpoint-Engineering](./Endpoint-Engineering/) | Intune, Autopilot, software deployment |
+| [Cloud-Engineering](./Cloud-Engineering/) | Mentorship, learning path, practice labs |
+| [Enterprise-Applications](./Enterprise-Applications/) | Monday.com platform administration and SaaS support |
+| [Service-Desk-Experience](./Service-Desk-Experience/) | Skill areas across day-to-day support |
+| [Professional Recognition](./Experience-Journal/Professional-Recognition/) | Review themes, peer recognition, mentorship |
+| [Home-Lab](./Home-Lab/) | Personal infrastructure lab, build pending |
+| [ROADMAP.md](./ROADMAP.md) | Career stages, certification targets, what's next |
+
+---
+
+## How This Portfolio Is Written
+
+- **Sanitized.** No patient data, requester or colleague names, ticket IDs, internal URLs, tenant or device identifiers, or internal performance figures. Colleagues appear by role only.
+- **Honest status labels.** ✅ done · 🔄 ongoing · ⏳ pending, started but nothing to show yet · 🗓️ planned · 🤝 contribution to someone else's work.
+- **AI-assisted, human-verified.** I use AI tools (Claude Code, Microsoft 365 Copilot, and an internal ticket assistant) for research, drafting, and code. Every diagnosis, change, and claim here was reviewed and verified by me.
 
 ---
 
 ## Let's Connect
 
-Open to conversations about Azure, identity, enterprise platform administration, or how front-line support experience translates into infrastructure fundamentals.
+Open to conversations about Azure, identity, endpoint management, or how front-line support experience translates into infrastructure work.
 
 - **LinkedIn:** [Prince Uzebu](https://www.linkedin.com/in/prince-uzebu-0480a1320)
 - **Email:** Oyenmwen2020@gmail.com
-
----
-
-*This portfolio documents real work experience. All content has been sanitized to remove any confidential, proprietary, or patient-related information in compliance with employer data policies.*

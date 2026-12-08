@@ -28,6 +28,7 @@ The more interesting identity work has come from supporting internally built app
 - Email alias creation and management
 - Shared mailbox provisioning and delegation configuration (full access vs. send-as vs. send-on-behalf, and why the distinction matters to end users who don't know it exists)
 - Mailbox permission troubleshooting where the reported symptom ("I can't see the calendar") and the actual cause (delegation scope) didn't match
+- **Shared mailbox access granted through a security group instead of per user.** Full Access and Send As were assigned to a group, so future access changes are a membership change rather than a mailbox permission edit, and an access review means reading one group instead of auditing a mailbox
 
 ## Teams & Collaboration
 
@@ -36,6 +37,7 @@ The more interesting identity work has come from supporting internally built app
 - OneDrive and SharePoint sync troubleshooting, including permission-inheritance issues on shared document libraries
 - Guest and external collaborator access for partner organization staff, including diagnosing whether an account exists to be added at all before troubleshooting the sign-in
 - **Entra B2B guest onboarding modeled on an existing guest.** Used an existing partner guest's group memberships as the reference, but confirmed with the requester which groups the new guest actually needed instead of copying everything, since cloning a reference account is how access quietly accumulates. When the invitation rejected a valid address that had worked for a colleague at the same domain, the cause was a hidden Unicode character (a typographic hyphen) carried in from rich-text copy and paste. Retyping the address by hand fixed it
+- **A guest-access audit for an external organization.** Rather than fixing access one report at a time, I checked all eight of the partner's users against a known-good reference account. Each person's state decided the fix: create the guest where none existed, invite where one was never sent, and resend where an invitation had gone unredeemed. One pass against a reference beats eight separate tickets, and it makes the next audit repeatable
 - **A working guest account that broke when the partner changed identity providers.** The same partner later moved from a non-Microsoft email platform to its own Microsoft 365 tenant. The guest could no longer switch into our organization in Teams, failing with `AADSTS50020` ("account does not exist in tenant"), yet her sign-in logs showed nothing but successes and her access matched a working colleague's exactly. Both facts were true and misleading for the same reason: the invitation had been redeemed with her *old* identity, so her new Entra identity never matched the guest object at all, and those failed attempts were never logged against her. Resetting the guest's redemption status let her accept again with the new identity while keeping the same object, group memberships, and access. The general lesson: when a partner organization changes identity platforms, every guest they redeemed under the old one is a future ticket
 
 ## Licensing & Provisioning

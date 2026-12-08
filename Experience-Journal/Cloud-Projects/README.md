@@ -5,7 +5,7 @@ Production engineering work, not lab exercises. Each write-up covers the busines
 | Project | Status | Domain | Summary |
 |---|---|---|---|
 | [A Reported Azure AD Failure That Was an Application Defect](./Static-Web-App-Save-Failure.md) | ✅ Resolved | Azure Static Web Apps · Azure Functions · Cosmos DB · Entra ID · Root Cause Analysis | Two save failures on internally built apps. The first was reported as an expired Entra ID client secret and was really an accumulating-state defect (a 1.2 MB document). The second was a client sending payloads Cosmos DB rejects; repository history proved the data had never been saved, and the fix shipped through a preview deployment and pull request |
-| [Offshore Engineer Isolation & AppLocker Hardening](./AppLocker-Isolation.md) | ✅ Complete, pending final security sign-off | Endpoint Security · Application Control · Privileged Access Management · Tanium Enforce | Designed and implemented a technically-enforced isolation boundary for a third-party contractor VM, enforced by policy rather than trust |
+| [Offshore Engineer Isolation & AppLocker Hardening](./AppLocker-Isolation.md) | ✅ Complete, pending final security sign-off | Endpoint Security · Application Control · Privileged Access Management · Endpoint Policy Enforcement | Designed and implemented a technically-enforced isolation boundary for a third-party contractor VM, enforced by policy rather than trust |
 | [Dynamic Travel Access Provisioning](./Dynamic-Travel-Access-Provisioning.md) | 🔄 In Progress, design & feasibility | Identity & Access Management · Entra ID · Endpoint Policy | Designing a dynamic Entra ID group model to auto-provision and auto-revoke elevated device access for traveling employees |
 
 ---

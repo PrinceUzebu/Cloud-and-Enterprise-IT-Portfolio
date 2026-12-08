@@ -1,4 +1,4 @@
-# Tanium Offshore Engineer Isolation & AppLocker Hardening
+# Offshore Engineer Isolation & AppLocker Hardening
 ### A Real-World Endpoint Isolation Project, Hummingbird Healthcare IT
 
 ---
@@ -7,9 +7,9 @@
 
 Hummingbird Healthcare brought on 1 to 3 offshore contract engineers to work in an offshore development environment. Since HH is a HIPAA-regulated healthcare organization, these external engineers needed a fully isolated build environment with zero visibility into, and zero access to, internal HH infrastructure, tooling, or business applications. At the same time, they still needed the Microsoft and DevOps tooling required to actually do their job.
 
-This project covers the endpoint-level isolation and application-control (AppLocker) hardening work I designed and implemented in Tanium to enforce that boundary technically, not just on paper. The goal was to turn a security requirement into an auditable, enforced configuration, something that could stand up to a security review, not just a policy statement in a document nobody checks against reality.
+This project covers the endpoint-level isolation and application-control (AppLocker) hardening work I designed and implemented in the endpoint management platform to enforce that boundary technically, not just on paper. The goal was to turn a security requirement into an auditable, enforced configuration, something that could stand up to a security review, not just a policy statement in a document nobody checks against reality.
 
-**My role:** I designed and built the Tanium targeting architecture, cloned and hardened the AppLocker policy, and drove the rule-by-rule risk classification that was later reviewed with the security engineering lead before sign-off.
+**My role:** I designed and built the endpoint targeting architecture, cloned and hardened the AppLocker policy, and drove the rule-by-rule risk classification that was later reviewed with the security engineering lead before sign-off.
 
 > *Note on detail level: hostnames, group names, policy names, and vendor products in this write-up have been generalized to their functional category. The architecture, decisions, and reasoning are unchanged from the real implementation.*
 
@@ -36,8 +36,8 @@ This project closes that gap. Instead of relying on trust, a contract clause, or
 | Target endpoint | `ISO-AVD-01` (Azure Virtual Desktop VM) |
 | Domain status | `WORKGROUP`, not domain-joined to HH AD/Entra |
 | Network | Internal HH enterprise address space (private RFC 1918 range) |
-| Policy engine | Tanium, Enforce > Policy Configurations module (functionally equivalent to a Windows GPO: a machine-level config enforcement layer) |
-| Related identity control | A pre-existing Entra ID security group for VDI engineers (built separately by the security engineering lead for identity and access scoping; a distinct system from the Tanium targeting layer this project covers) |
+| Policy engine | Endpoint management platform, policy enforcement module (functionally equivalent to a Windows GPO: a machine-level config enforcement layer) |
+| Related identity control | A pre-existing Entra ID security group for VDI engineers (built separately by the security engineering lead for identity and access scoping; a distinct system from the endpoint targeting layer this project covers) |
 | Compliance driver | HIPAA. Offshore and third-party personnel can't have a technical path to PHI-adjacent systems, internal SharePoint, Fabric, or HH business apps |
 
 ---
@@ -48,7 +48,7 @@ I built the isolation boundary in three independent layers, so a failure or misc
 
 ```mermaid
 flowchart TD
-    A[Offshore Engineer VM: ISO-AVD-01] -->|Targeted by| B[Tanium Computer Group: Offshore-Isolated-Devices]
+    A[Offshore Engineer VM: ISO-AVD-01] -->|Targeted by| B[Endpoint Computer Group: Offshore-Isolated-Devices]
     B -->|Enforces| C[Enterprise AppLocker - Outsourced<br/>Hardened / Stripped Rule Set]
     D[Standard HH Fleet] -->|Targeted by| E[Enterprise AppLocker Default<br/>Full Rule Set]
     A -.->|Explicitly Excluded From| E
@@ -64,13 +64,13 @@ flowchart TD
 
 3. **Explicit exclusion, not just leaving the endpoint untargeted.** I removed `ISO-AVD-01` from the original policy's targeting scope rather than simply adding it to the new one and assuming that was sufficient. Two overlapping AppLocker policies enforcing conflicting rules on the same endpoint produce unpredictable results in practice (Windows doesn't guarantee a clean "most restrictive wins" outcome). Explicit exclusion removes that ambiguity entirely, there is exactly one AppLocker policy in effect on this endpoint, and it's the one I built for this purpose.
 
-4. **Naming convention fix, caught and corrected mid-project.** The initial name was hostname-specific and mirrored the naming convention already in use for an unrelated Entra ID Security Group. Left as-is, that would have implied a dependency or relationship between two systems that don't actually interact, the Tanium Computer Group and the Entra Security Group serve entirely different control planes (device targeting vs. identity/access). I renamed it to `Offshore-Isolated-Devices`, which also scales cleanly: it doesn't need to be renamed every time a new offshore engineer is onboarded, because it's scoped to a category of device rather than one specific hostname.
+4. **Naming convention fix, caught and corrected mid-project.** The initial name was hostname-specific and mirrored the naming convention already in use for an unrelated Entra ID Security Group. Left as-is, that would have implied a dependency or relationship between two systems that don't actually interact, the endpoint Computer Group and the Entra Security Group serve entirely different control planes (device targeting vs. identity/access). I renamed it to `Offshore-Isolated-Devices`, which also scales cleanly: it doesn't need to be renamed every time a new offshore engineer is onboarded, because it's scoped to a category of device rather than one specific hostname.
 
 ---
 
 ## Step-by-Step Implementation Log
 
-### Phase 1: Isolation Boundary (Tanium Computer Group)
+### Phase 1: Isolation Boundary (Endpoint Computer Group)
 
 | Step | Action | Technical Detail |
 |---|---|---|
@@ -78,15 +78,15 @@ flowchart TD
 | 1.2 | Bound endpoint manually | Manual Group Membership: `ISO-AVD-01` added by exact hostname match |
 | 1.3 | Validated endpoint identity | Cross-checked hostname against the Endpoint Overview page to rule out a naming mismatch (trailing characters/casing) before trusting the binding |
 | 1.4 | Noted domain posture | Confirmed Domain Name: `WORKGROUP`, endpoint is not domain-joined, which reduces (but doesn't eliminate) inherited domain-scoped policy content |
-| 1.5 | Verified group resolution | Initial preview came back 0 of 0 members. Diagnosed as a normal Tanium sensor/heartbeat evaluation-cycle lag, not a config error. After refreshing it resolved to 1 of 1, IP address within the private RFC 1918 range, 100% |
+| 1.5 | Verified group resolution | Initial preview came back 0 of 0 members. Diagnosed as a normal agent check-in and evaluation-cycle lag, not a config error. After refreshing it resolved to 1 of 1, IP address within the private RFC 1918 range, 100% |
 
 ### Phase 2: Policy Layer Discovery
 
 | Step | Action | Technical Detail |
 |---|---|---|
-| 2.1 | Ruled out Deploy module | Reviewed all active deployments (22 items, 278 to 312 endpoints each). Confirmed these are software-push jobs, not machine-config policies. None matched an isolated/narrow-scope use case |
-| 2.2 | Ruled out Comply module | Confirmed this module handles compliance benchmark scoring (CIS/NIST style), not enforceable machine configuration |
-| 2.3 | Located correct module | Enforce > Policy Configurations. Confirmed with the security engineering lead as the correct layer. It's Tanium's functional equivalent of a Windows GPO, hosting BitLocker, Microsoft Defender (MDE/ASR), Firewall, AppLocker, and USB control policies |
+| 2.1 | Ruled out the software deployment module | Reviewed all active deployments (22 items, 278 to 312 endpoints each). Confirmed these are software-push jobs, not machine-config policies. None matched an isolated/narrow-scope use case |
+| 2.2 | Ruled out the compliance module | Confirmed this module handles compliance benchmark scoring (CIS/NIST style), not enforceable machine configuration |
+| 2.3 | Located correct module | The policy enforcement module. Confirmed with the security engineering lead as the correct layer. It's the platform's functional equivalent of a Windows GPO, hosting BitLocker, Microsoft Defender (MDE/ASR), Firewall, AppLocker, and USB control policies |
 
 ### Phase 3: Policy Clone & Targeting
 
@@ -151,7 +151,7 @@ A handful of rules I deliberately did not remove without an explicit decision fr
 
 A dedicated, non-overlapping AppLocker policy pair now enforces a least-privilege execution boundary on the offshore engineer's VM:
 
-- **Isolation layer:** static Tanium Computer Group, immune to dynamic-filter drift
+- **Isolation layer:** static endpoint Computer Group, immune to dynamic-filter drift
 - **Policy layer:** cloned, hardened AppLocker policy scoped exclusively to that group and endpoint
 - **Conflict prevention:** explicit exclusion of the endpoint from the standard HH-wide policy
 - **Governance:** every removal decision categorized and logged, with ambiguous or security-relevant items routed to human sign-off rather than auto-stripped
@@ -170,7 +170,7 @@ This becomes the evidence trail supporting security review sign-off with IT lead
 
 ## Skills Demonstrated
 
-- Endpoint Configuration Management (Tanium: Computer Groups, Enforce/Policy Configurations)
+- Endpoint Configuration Management (computer groups and policy enforcement in an enterprise endpoint management platform)
 - Application Allowlisting / AppLocker rule engineering
 - Least-privilege / attack-surface-reduction design for third-party access
 - Change management discipline (clone-before-edit, explicit exclusion over implicit non-targeting)
