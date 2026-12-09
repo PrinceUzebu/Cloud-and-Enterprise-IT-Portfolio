@@ -32,6 +32,8 @@ Supporting an internal AI tool is a genuinely different support problem from sup
 
 ## Internally Deployed Applications
 
+**Active development project:** [Enterprise Work Management Platform — Internal Application Development](../Experience-Journal/Cloud-Projects/Enterprise-Work-Management-Platform.md) — requirements discovery and planned application enhancements through Azure DevOps.
+
 The organization builds and deploys internal web applications to cloud-hosted static app infrastructure through an internal deployment pipeline. Supporting that has become a recurring part of the role:
 
 - Access and collaborator management for internal application source repositories
