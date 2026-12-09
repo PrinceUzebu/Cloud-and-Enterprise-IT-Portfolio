@@ -8,11 +8,13 @@ Production engineering work, not lab exercises. Each write-up covers the busines
 | [Offshore Engineer Isolation & AppLocker Hardening](./AppLocker-Isolation.md) | ✅ Complete, pending final security sign-off | Endpoint Security · Application Control · Privileged Access Management · Endpoint Policy Enforcement | Designed and implemented a technically-enforced isolation boundary for a third-party contractor VM, enforced by policy rather than trust |
 | [Dynamic Travel Access Provisioning](./Dynamic-Travel-Access-Provisioning.md) | 🔄 In Progress, design & feasibility | Identity & Access Management · Entra ID · Endpoint Policy | Designing a dynamic Entra ID group model to auto-provision and auto-revoke elevated device access for traveling employees |
 
+| [Enterprise Work Management Platform — Internal Application Development](./Enterprise-Work-Management-Platform.md) | 🔄 In Progress, discovery & development planning | Application Development · Azure DevOps · Requirements Engineering | Stakeholder discovery, prioritized requirements, and planned feature enhancements and bug fixes |
+
 ---
 
 ## What These Have In Common
 
-The first plausible answer is wrong in all three, and in a different way each time.
+The first plausible answer is wrong in the three earlier cases, and in a different way each time.
 
 On the **save failure**, the reported cause was specific, well evidenced, and incorrect. The fix was in the application, not the infrastructure the report pointed at.
 
