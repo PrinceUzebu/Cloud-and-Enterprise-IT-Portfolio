@@ -29,7 +29,7 @@
 | [VDI session degradation investigation](./Experience-Journal/Endpoint-Diagnostics/VDI-Session-Degradation.md) | Evidence-driven endpoint diagnostics, including an honest "supported hypothesis, not a fix" outcome | ✅ Documented |
 | [Intune & Autopilot onboarding reliability](./Endpoint-Engineering/) | Comparing failed and successful provisioning to find why some devices fail | 🔄 Ongoing |
 
-| Enterprise Work Management Platform — Internal Application Development | Cross-functional requirements discovery, MoSCoW prioritization, and planned application enhancements and bug fixes through Azure DevOps. Requirements-driven development; implementation pending validated needs | 🔄 Ongoing |
+| [Enterprise Work Management Platform — Internal Application Development](./Experience-Journal/Cloud-Projects/Enterprise-Work-Management-Platform.md) | Cross-functional requirements discovery, MoSCoW prioritization, and planned application enhancements and bug fixes through Azure DevOps. Requirements-driven development; implementation pending validated needs | 🔄 Ongoing |
 
 ---
 
